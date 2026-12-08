@@ -12,10 +12,10 @@ class P3 < Formula
   end
 
   bottle do
-    root_url "https://github.com/MrLuis/homebrew-p3/releases/download/p3-0.1.1-rc.5"
-    sha256               arm64_tahoe:   "17208c2ebc2bfb0dd17e7aa5de73d20152faec51b5e5134207aaac2a7c076db0"
-    sha256               arm64_sequoia: "4d531e97bed60dda9ccb47a8f76574fe178719bd00f80a6b6bc3122b640642c5"
-    sha256 cellar: :any, x86_64_linux:  "ba7974400fab4cdcbfacc3cd52ccf0bc5e5c08d3017da1fa5aff6e79b6adb169"
+    root_url "https://github.com/MrLuis/homebrew-p3/releases/download/p3-0.1.2-rc.2"
+    sha256               arm64_tahoe:   "2fa6785d6d43c69c2f9082f9c1d8409d8cce40d3a4ed57048f10747bfc57147d"
+    sha256               arm64_sequoia: "c2c62e9c3d23b47d96af3d28999a4dca439777ea4fe093c078683dc791717d43"
+    sha256 cellar: :any, x86_64_linux:  "5306d64b76af7ca850e95657fc719b05c4595ee6f6522a162c8f39847f3f0f0c"
   end
 
   depends_on "cmake" => :build
