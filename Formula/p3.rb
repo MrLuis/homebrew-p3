@@ -1,8 +1,8 @@
 class P3 < Formula
   desc "Pascal compiler built on LLVM"
   homepage "https://github.com/MrLuis/p3"
-  url "https://github.com/MrLuis/p3/archive/refs/tags/v0.1.1-rc.5.tar.gz"
-  sha256 "6b8b48c3ae49fe2c811ae7be2b3a051b0ba1948fb0ecb8f9a133b6b40390cfef"
+  url "https://github.com/MrLuis/p3/archive/refs/tags/v0.1.2-rc.2.tar.gz"
+  sha256 "c908e334f7bcd3636f146fa6d7d9242127fec20bd856a11708c83dafa0510fda"
   license "Apache-2.0" => { with: "LLVM-exception" }
   head "https://github.com/MrLuis/p3.git", branch: "main"
 
@@ -31,14 +31,15 @@ class P3 < Formula
       -DP3_CROSS_TARGETS=OFF
     ]
     system "cmake", "-S", ".", "-B", "build", "-G", "Ninja", *args, *std_cmake_args
-    # The compiler, its runtime (and the runtime's IR, for inlining) and the
+    # The compiler, the language server, the runtime (and the runtime's IR, for inlining) and the
     # unit library: not the tests or the self-hosted compiler.
-    system "cmake", "--build", "build", "--target", "p3", "pascalrt", "pascalrt-ir", "rtl"
+    system "cmake", "--build", "build", "--target", "p3", "p3-lsp", "pascalrt", "pascalrt-ir", "rtl"
     system "cmake", "--install", "build"
   end
 
   test do
     assert_path_exists lib/"pascal/libpascalrt.ll"
+    assert_path_exists bin/"p3-lsp"
 
     (testpath/"hello.pas").write <<~PASCAL
       program hello;
