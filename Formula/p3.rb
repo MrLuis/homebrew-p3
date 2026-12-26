@@ -1,8 +1,8 @@
 class P3 < Formula
   desc "Pascal compiler built on LLVM"
   homepage "https://github.com/MrLuis/p3"
-  url "https://github.com/MrLuis/p3/archive/refs/tags/v0.1.5-rc.1.tar.gz"
-  sha256 "cc6288a53b69d2f0927e21a16fb73e15e96d60ff67ec50544c605c43a33ec59c"
+  url "https://github.com/MrLuis/p3/archive/refs/tags/v0.1.5-rc.2.tar.gz"
+  sha256 "fb6cdfc1adf58652ebc567fc4f93ab076bd86e2d6a5593510bd76ce1f8900ea8"
   license "Apache-2.0" => { with: "LLVM-exception" }
   head "https://github.com/MrLuis/p3.git", branch: "main"
 
